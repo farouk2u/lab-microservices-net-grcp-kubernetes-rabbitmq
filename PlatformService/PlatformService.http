@@ -1,0 +1,19 @@
+@PlatformService_HostAddress = http://localhost:8080
+
+### Get All Platforms
+GET {{PlatformService_HostAddress}}/api/platforms
+Accept: application/json
+
+###
+### Get Platform by Id
+GET {{PlatformService_HostAddress}}/api/platforms/1
+
+### Create a new Platform
+POST {{PlatformService_HostAddress}}/api/platforms
+Content-Type: application/json
+
+{
+    "name": "New Platform 2",
+    "publisher": "New Publisher",
+    "cost": "Free"
+}
