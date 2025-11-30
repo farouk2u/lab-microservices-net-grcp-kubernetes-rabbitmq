@@ -21,11 +21,10 @@ public class Startup
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
         
         // Add DbContext (InMemory for now)
-        services.AddDbContext<AppDbContext>(opt =>
-            opt.UseInMemoryDatabase("InMem"));
-        
+        services.AddDbContext<AppDbContext>(opt => opt.UseInMemoryDatabase("InMem"));
         // Add repositories/services here
         services.AddScoped<ICommandRepository, CommandRepository>();
+        services.AddScoped<IPlatformRepository, PlatformRepository>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)

@@ -5,4 +5,11 @@
 GET {{CommandService_HostAddress}}/api/commands
 Accept: application/json
 
-###
+### Create Platform
+POST {{CommandService_HostAddress}}/api/commands/platforms
+Content-Type: application/json
+
+{
+    "name": "New Platform",
+    "externalId": "12345"
+}
