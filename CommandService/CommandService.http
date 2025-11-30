@@ -1,0 +1,8 @@
+@CommandService_HostAddress = http://localhost:5182
+
+
+### Get All Commands
+GET {{CommandService_HostAddress}}/api/commands
+Accept: application/json
+
+###
