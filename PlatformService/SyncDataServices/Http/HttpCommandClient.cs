@@ -10,16 +10,21 @@ public class HttpCommandClient : ICommandDataClient
 {
     private readonly HttpClient _httpClient;
     private readonly ILogger<HttpCommandClient> _logger;
+    private readonly IConfiguration _configuration;
 
-    public HttpCommandClient(HttpClient httpClient, ILogger<HttpCommandClient> logger)
+
+    public HttpCommandClient(HttpClient httpClient, ILogger<HttpCommandClient> logger, IConfiguration configuration)
     {
         _httpClient = httpClient;
         _logger = logger;
+        _configuration = configuration;
     }
 
     public async Task SendPlatformToCommand(PlatformReadDto platform)
     {
-        var response = await _httpClient.PostAsJsonAsync("/api/commands/platforms", platform);
+        _logger.LogInformation("--> Sending Platform to CommandService...");
+        
+        var response = await _httpClient.PostAsJsonAsync($"{_configuration["CommandServiceUrl"]}", platform);
 
         if (response.IsSuccessStatusCode)
         {

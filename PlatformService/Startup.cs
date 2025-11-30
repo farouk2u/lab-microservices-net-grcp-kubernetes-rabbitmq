@@ -1,6 +1,7 @@
 namespace PlatformService;
 using Microsoft.EntityFrameworkCore;
 using PlatformService.Data;
+using PlatformService.SyncDataServices.Http;
 
 public class Startup
 {
@@ -25,6 +26,7 @@ public class Startup
             opt.UseInMemoryDatabase("InMem"));
         
         // Add repositories/services here
+        services.AddHttpClient<ICommandDataClient, HttpCommandClient>();
         services.AddScoped<IPlatformRepository, PlatformRepository>();
     }
 

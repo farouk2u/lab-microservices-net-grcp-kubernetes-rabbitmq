@@ -38,10 +38,12 @@ public class PlatformsController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<PlatformReadDto> CreatePlatform(PlatformCreateDto platformCreateDto)
+    public ActionResult<PlatformReadDto> CreatePlatform(PlatformPublishedDto platformPublishedDto)
     {
         Console.WriteLine("--> Creating Platform in CommandService");
-        var platformModel = _mapper.Map<Platform>(platformCreateDto);
+        var platformModel = new Platform();
+        platformModel.Name = platformPublishedDto.Name;
+        platformModel.ExternalId = platformPublishedDto.Id;
         _repository.CreatePlatform(platformModel);
         _repository.SaveChanges();
         var platformReadDto = _mapper.Map<PlatformReadDto>(platformModel);
