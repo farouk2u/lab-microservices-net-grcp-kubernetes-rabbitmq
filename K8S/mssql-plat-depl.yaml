@@ -29,6 +29,8 @@ spec:
             secretKeyRef:
               name: mssql
               key: SA_PASSWORD
+        securityContext:
+          runAsUser: 0
         volumeMounts:
         - name: mssqldb
           mountPath: /var/opt/mssql

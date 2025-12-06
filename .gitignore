@@ -8,3 +8,7 @@
 !.vscode/tasks.json
 !.vscode/launch.json
 .DS_Store
+*.code-workspace
+appsettings.json
+appsettings.*.json
+secrets.json

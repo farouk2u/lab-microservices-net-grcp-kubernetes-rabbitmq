@@ -5,12 +5,14 @@ using PlatformService.SyncDataServices.Http;
 
 public class Startup
 {
-    public Startup(IConfiguration configuration)
+    public Startup(IConfiguration configuration, IWebHostEnvironment env)
     {
         Configuration = configuration;
+        Environment = env;
     }
 
     public IConfiguration Configuration { get; }
+    public IWebHostEnvironment Environment { get; }
 
     public void ConfigureServices(IServiceCollection services)
     {
@@ -22,8 +24,18 @@ public class Startup
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
         
         // Add DbContext (InMemory for now)
-        services.AddDbContext<AppDbContext>(opt =>
-            opt.UseInMemoryDatabase("InMem"));
+        if (Environment.IsProduction())
+        {
+            Console.WriteLine("--> Using MSSQL Db");
+            services.AddDbContext<AppDbContext>(opt =>
+                opt.UseSqlServer(Configuration.GetConnectionString("PlatformsConn")));
+        }
+        else
+        {
+            Console.WriteLine("--> Using InMem Db");
+            services.AddDbContext<AppDbContext>(opt =>
+                opt.UseInMemoryDatabase("InMem"));
+        }
         
         // Add repositories/services here
         services.AddHttpClient<ICommandDataClient, HttpCommandClient>();
@@ -39,7 +51,7 @@ public class Startup
            // app.UseSwaggerUI();
         }
 
-        app.UseHttpsRedirection();
+        //app.UseHttpsRedirection();
         app.UseRouting();
         app.UseAuthorization();
         
