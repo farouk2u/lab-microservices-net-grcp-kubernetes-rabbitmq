@@ -8,6 +8,8 @@ public interface IPlatformRepository
 
     IEnumerable<Platform> GetAllPlatforms();
 
+    bool ExternalPlatformExists(int externalId);
+
     Platform? GetPlatformById(int id);
 
     void CreatePlatform(Platform plat);

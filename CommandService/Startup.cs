@@ -1,6 +1,8 @@
 namespace CommandService;
 using Microsoft.EntityFrameworkCore;
 using CommandService.Data;
+using CommandService.AsyncDataServices;
+using CommandService.EventProcessing;
 
 public class Startup
 {
@@ -15,6 +17,7 @@ public class Startup
     {
         services.AddControllers();
         services.AddEndpointsApiExplorer();
+        services.AddHostedService<MessageBusSubscriber>();
       //  services.AddSwaggerGen();
         
         // Add AutoMapper
@@ -25,6 +28,7 @@ public class Startup
         // Add repositories/services here
         services.AddScoped<ICommandRepository, CommandRepository>();
         services.AddScoped<IPlatformRepository, PlatformRepository>();
+        services.AddSingleton<IEventProcessor, EventProcessor>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)

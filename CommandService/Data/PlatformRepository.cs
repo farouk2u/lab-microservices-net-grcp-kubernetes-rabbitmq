@@ -13,6 +13,11 @@ public class PlatformRepository : IPlatformRepository
         _context = context;
     }
 
+    public bool ExternalPlatformExists(int externalPlatformId)
+    {
+        return _context.Platforms.Any(p => p.ExternalId == externalPlatformId);
+    }
+
     public void CreatePlatform(Platform plat)
     {
         if (plat == null)
