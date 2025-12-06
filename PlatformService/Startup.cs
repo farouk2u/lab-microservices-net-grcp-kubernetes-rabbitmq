@@ -1,5 +1,6 @@
 namespace PlatformService;
 using Microsoft.EntityFrameworkCore;
+using PlatformService.AsyncDataServices;
 using PlatformService.Data;
 using PlatformService.SyncDataServices.Http;
 
@@ -40,6 +41,7 @@ public class Startup
         // Add repositories/services here
         services.AddHttpClient<ICommandDataClient, HttpCommandClient>();
         services.AddScoped<IPlatformRepository, PlatformRepository>();
+        services.AddSingleton<IMessageBusClient, MessageBusClient>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
