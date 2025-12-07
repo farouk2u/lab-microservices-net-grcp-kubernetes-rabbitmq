@@ -42,6 +42,7 @@ public class Startup
         services.AddHttpClient<ICommandDataClient, HttpCommandClient>();
         services.AddScoped<IPlatformRepository, PlatformRepository>();
         services.AddSingleton<IMessageBusClient, MessageBusClient>();
+        services.AddGrpc();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -60,6 +61,12 @@ public class Startup
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapControllers();
+            endpoints.MapGrpcService<SyncDataServices.Grpc.GrpcPlatformService>();
+            endpoints.MapGet("/protos/platforms.proto", async context =>
+            {
+                await context.Response.WriteAsync(System.IO.File.ReadAllText("Protos/platforms.proto"));    
+            });
+
         });
 
         PrepDb.PrepPopulation(app, env.IsProduction());

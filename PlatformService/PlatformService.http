@@ -6,14 +6,14 @@ Accept: application/json
 
 ###
 ### Get Platform by Id
-GET {{PlatformService_HostAddress}}/api/platforms/1
+GET {{PlatformService_HostAddress}}/protos/platforms.proto
 
 ### Create a new Platform
 POST {{PlatformService_HostAddress}}/api/platforms
 Content-Type: application/json
 
 {
-    "name": "New Platform 2",
+    "name": "New Platform Async",
     "publisher": "New Publisher",
     "cost": "Free"
 }
