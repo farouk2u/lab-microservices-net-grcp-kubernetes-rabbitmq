@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using CommandService.Data;
 using CommandService.AsyncDataServices;
 using CommandService.EventProcessing;
-
+using CommandService.SyncDataServices.Grpc;
 public class Startup
 {
     public Startup(IConfiguration configuration)
@@ -29,6 +29,7 @@ public class Startup
         services.AddScoped<ICommandRepository, CommandRepository>();
         services.AddScoped<IPlatformRepository, PlatformRepository>();
         services.AddSingleton<IEventProcessor, EventProcessor>();
+        services.AddScoped<IPlatformDataClient, PlatformDataClient>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -49,6 +50,6 @@ public class Startup
             endpoints.MapControllers();
         });
 
-       PrepDb.PrepPopulation(app, env.IsProduction());
+       PrepDb.PrepPopulation(app);
     }
 }

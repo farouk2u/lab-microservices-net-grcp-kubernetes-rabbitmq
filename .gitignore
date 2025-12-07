@@ -9,6 +9,13 @@
 !.vscode/launch.json
 .DS_Store
 *.code-workspace
-appsettings.json
+
+# Ignore actual config files with secrets
+appsettings.Development.json
+appsettings.Production.json
 appsettings.*.json
-secrets.json
+
+# But allow base and example files
+!appsettings.json
+!appsettings.*.example
+!appsettings.Example.json

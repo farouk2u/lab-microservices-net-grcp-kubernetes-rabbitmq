@@ -2,35 +2,33 @@ namespace CommandService.Data;
 using CommandService.Models;
 using System.Collections.Generic;
 using System.Linq;  
-
+using CommandService.SyncDataServices.Grpc;
+using Microsoft.AspNetCore.Builder;
 public static class PrepDb
 {
-    public static void PrepPopulation(IApplicationBuilder app, bool isProd)
+    public static void PrepPopulation(IApplicationBuilder applicationBuilder)
     {
-        using (var serviceScope = app.ApplicationServices.CreateScope())
+        using (var serviceScope = applicationBuilder.ApplicationServices.CreateScope())
         {
-            SeedData(serviceScope.ServiceProvider.GetService<AppDbContext>(), isProd);
+            var grpcClient = serviceScope.ServiceProvider.GetService<IPlatformDataClient>();
+
+            var platforms = grpcClient.ReturnAllPlatforms();
+
+            SeedData(serviceScope.ServiceProvider.GetService<IPlatformRepository>(), platforms);
         }
     }
-
-    private static void SeedData(AppDbContext? context, bool isProd)
+    
+    private static void SeedData(IPlatformRepository repository, IEnumerable<Platform> platforms)
     {
+        Console.WriteLine(" ... Seeding new platforms...");
 
-
-        if (context == null || context.Commands.Any())
+        foreach (var plat in platforms)
         {
-            Console.WriteLine("--> We already have data");
-            return;
+            if(!repository.ExternalPlatformExists(plat.ExternalId))
+            {
+                repository.CreatePlatform(plat);
+            }
+            repository.SaveChanges();
         }
-
-        Console.WriteLine("--> Seeding Data...");
-
-        context.Commands.AddRange(
-            new Command() { HowTo = "Create a new platform", Line = "dotnet new platform", PlatformId = 1 },
-            new Command() { HowTo = "Run migrations", Line = "dotnet ef database update", PlatformId = 1 },
-            new Command() { HowTo = "List platforms", Line = "dotnet list platform", PlatformId = 1 }
-        );
-
-        context.SaveChanges();
     }
 }
